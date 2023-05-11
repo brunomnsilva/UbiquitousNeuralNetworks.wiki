@@ -1,9 +1,151 @@
-:construction: 
+## Contents
+
+1. File format
+2. Importing datasets
+3. Displaying and summarizing data
+3. Normalizing data
+3. Splitting train and test data
 
 ## File format
 
+The file format of a dataset in the framework consists of a traditional CSV, but with a Yaml formatted header at the start, e.g.:
+
+```plaintext
+---
+header information
+---
+lines with comma (or other delimiter) separated values
+```
+
+The required header fields are:
+
+- `name` (string) - the name of the dataset;
+- `description` (string) - a description of the dataset;
+- `variables` (list of strings) - a list of variables names of the inputs and target output vectors;
+- `inputs` (number &ge; 0) - how many variables/components belong to the input data;
+- `outputs` (number &ge; 0) - how many variables/components belong to the target output data.
+
+> Comments are accepted in the header section after a `#` symbol.
+
+:warning: the CSV values must be all *numeric* and with no *missing data*. You may have to pre-process your data to achieve this. 
+
+### IRIS dataset example
+
+```plaintext
+---
+name: IRIS
+description: Iris flower dataset from UCI repository
+variables: 
+    - sepal length # in cm
+    - sepal width # in cm
+    - petal length # in cm
+    - petal width # in cm
+    - setosa # class
+    - versicolor # class
+    - virginica # class
+
+inputs: 4
+outputs: 3
+---
+5.1,3.5,1.4,0.2,1,0,0
+6.6,2.9,4.6,1.3,0,1,0
+6.5,3.2,5.1,2.0,0,0,1
 ...
+```
+
+:bulb: You can find the complete dataset in the repository `datasets` folder. The original version was obtained from <https://archive.ics.uci.edu/ml/datasets/iris>.
+
+Each sample in the dataset has 7 values. The first 4 (`inputs`) describe the *septal length*, *sepal width*, *petal length* and *petal width* of each flower; the last 3 (`outputs`) were obtained by "one-hot encoding" the original classes.
+
+> One-hot encoding is a technique used to convert categorical variables into a form that can be used by machine learning algorithms. It involves creating a binary vector for each category in the variable, where each element of the vector represents the presence or absence of the category.  
+>
+> :bulb: This should be the preferred technique to use for classification tasks.
 
 ## Importing a dataset
+
+Having a dataset file in the correct format, it can be imported through the `Dataset` constructor, where you specify the dataset *filePath*:
+
+```java
+Dataset dataset = null;
+try {
+    dataset = new Dataset("datasets/household_power_sensor.data");
+} catch (IOException | InvalidDatasetFormatException e) {
+    System.err.println(e.getMessage());
+    System.exit(1);
+}
+...
+```
+
+:bulb: Alternatively, you can use the `Dataset(String filePath, String delimiter)` constructor to specify a different value *delimiter*.
+
+## Displaying and summarizing data
+
+### Visualizing data
+
+You can print a sample of the dataset with `System.out.println(dataset)`:
+
+```plaintext
+--
+name: UCI HOUSEHOLD POWER CONSUMPTION
+description: https://archive.ics.uci.edu/ml/datasets/Individual+household+electric+power+consumption#
+variables: 
+    - Global.Active.Power
+    - Global.Reactive.Power
+    - Voltage
+    - Global.Intensity
+    - Sub.Metering.1
+    - Sub.Metering.2
+    - Sub.Metering.3
+inputs: 7
+outputs: 0
+---
+input=[4.216, 0.418, 234.84, 18.4, 0.0, 1.0, 17.0], targetOutput=[]
+input=[5.36, 0.436, 233.63, 23.0, 0.0, 1.0, 16.0], targetOutput=[]
+input=[5.374, 0.498, 233.29, 23.0, 0.0, 2.0, 17.0], targetOutput=[]
+input=[5.388, 0.502, 233.74, 23.0, 0.0, 1.0, 17.0], targetOutput=[]
+input=[3.666, 0.528, 235.68, 15.8, 0.0, 1.0, 17.0], targetOutput=[]
+...
+> Limit of 100 reached. Omitting remaining items (Total 2,049,280) 
+```
+
+Alternatively, you can display the dataset graphically in a tabular format:
+
+```java
+DatasetVisualizationPanel panel = new DatasetVisualizationPanel(dataset);
+GenericWindow window = GenericWindow.horizontalLayout(dataset.getName(), panel);
+window.exitOnClose();
+window.setVisible(true);
+```
+
+This will display a window, similar to:
+
+![dataset-visualization](https://github.com/brunomnsilva/UbiquitousNeuralNetworks/assets/16222114/55aaf959-90e3-4be3-b51f-167c8cea8c20)
+
+
+### Summarizing data
+
+You can print a *summary* of your dataset data through the `DatasetSummary` class:
+
+```java
+DatasetSummary summary = new DatasetSummary(dataset);
+System.out.println(summary);
+```
+
+For the previously imported dataset, this yields:
+
+```plaintext
+          Global.Active.Po…(in)	Global.Reactive.…(in)	Voltage(in)         	Global.Intensity(in)	Sub.Metering.1(in)  	Sub.Metering.2(in)  	Sub.Metering.3(in)  	
+Min.:     0.076               	0                   	223.2               	0.2                 	0                   	0                   	0                   	
+Max.:     11.122              	1.39                	254.15              	48.4                	88                  	80                  	31                  	
+Mean:     1.092               	0.124               	240.84              	4.628               	1.122               	1.299               	6.458               	
+
+Total: 2 049 280 observations
+```
+
+## Normalizing data
+
+...
+
+## Splitting data
 
 ...
