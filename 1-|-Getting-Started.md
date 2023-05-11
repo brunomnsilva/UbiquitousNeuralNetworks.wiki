@@ -1,10 +1,10 @@
-:construction: 
-
 ## Contents
 
-1. Getting binaries
-2. "Hello World"
-3. Cloning the repository
+1. <a href="#binaries">Getting binaries</a>
+2. <a href="#hello-world">Hello World</a>
+3. <a href="#cloning">Cloning the repository</a>
+
+<a name="binaries" />
 
 ## Getting binaries
 
@@ -22,7 +22,9 @@ Example for Maven:
 
 You need Java 9 or later.
 
-## "Hello World"
+<a name="hello-world" />
+
+## Hello World
 
 The simplest use of Ubiquitous Neural Networks is to instantiate a neural network model and to simply visualize it:
 
@@ -45,6 +47,8 @@ In this example a new self-organizing map is instantiated and the first componen
 ![HelloWorld](https://github.com/brunomnsilva/UbiquitousNeuralNetworks/assets/16222114/89ee4c26-a68b-4b8e-901a-f1e72e9172e5)
 
 :bulb: the results will vary between executions, given the random initialization of prototypes. 
+
+<a name="cloning" />
 
 ## Cloning the repository
 
