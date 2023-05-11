@@ -201,6 +201,9 @@ DatasetTrainTestSplit split = DatasetTrainTestSplit.split(dataset, 0.7);
 
 Dataset trainingData = split.getTrainingSet();
 Dataset testData = split.getTestSet();
+
+System.out.println(trainingData); //check total size
+System.out.println(testData);
 ```
 
 You'll then have two separate instances of `Dataset` to train and test with. Here, the value `0.7` means that 70% of the samples are randomly assigned to the *train set*.
