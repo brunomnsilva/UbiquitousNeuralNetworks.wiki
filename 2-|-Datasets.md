@@ -216,7 +216,7 @@ You'll then have two separate instances of `Dataset` to train and test with. Her
 
 All learning procedures will either receive a `Dataset` or a `VectorN` instance. The latter is the framework's base representation of a *n-dimensional* data vector.
 
-Datasets samples can be obtained by *indexing* and/or *iterating*:
+Dataset entries can be obtained by *indexing* and/or *iterating*:
 
 ```java
 VectorN firstInput = dataset.get(0).getInput();
@@ -229,5 +229,5 @@ for(DatasetItem item : dataset) {
 }
 ```
 
-Each entry on a `Dataset` is of type `DatasetItem` and has *getters* for the **input** and **targetOutput** portions.
+:bulb: Each entry on a `Dataset` is of type `DatasetItem` and has *getters* for the **input** and **targetOutput** portions.
 
