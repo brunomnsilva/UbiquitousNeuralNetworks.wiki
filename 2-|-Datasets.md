@@ -205,7 +205,3 @@ Dataset testData = split.getTestSet();
 You'll then have two separate instances of `Dataset` to train and test with. Here, the value `0.7` means that 70% of the samples are randomly assigned to the *train set*.
 
 :warning: You should normalize your data and then split it. This order is important, otherwise the feature scaling may be different between sets.
-
-
-
-...
