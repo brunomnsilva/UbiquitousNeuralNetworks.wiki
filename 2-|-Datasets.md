@@ -3,8 +3,9 @@
 1. [File format](#format)
 2. [Importing datasets](#importing)
 3. [Displaying and summarizing data](#displaysummary)
-3. [Normalizing data](#normalizing)
-3. [Splitting train and test data](#split)
+4. [Normalizing data](#normalizing)
+5. [Splitting train and test data](#split)
+6. [Iterating datasets](#iterating)
 
 <a name="format" />
 
@@ -205,3 +206,25 @@ Dataset testData = split.getTestSet();
 You'll then have two separate instances of `Dataset` to train and test with. Here, the value `0.7` means that 70% of the samples are randomly assigned to the *train set*.
 
 :warning: You should normalize your data and then split it. This order is important, otherwise the feature scaling may be different between sets.
+
+<a name="iterating" />
+
+## Iterating datasets
+
+All learning procedures will either receive a `Dataset` or a `VectorN` instance. The latter is the framework's base representation of a *n-dimensional* data vector.
+
+Datasets samples can be obtained by *indexing* and/or *iterating*:
+
+```java
+VectorN firstInput = dataset.get(0).getInput();
+
+// Iterating the dataset:
+for(DatasetItem item : dataset) {
+    VectorN input = item.getInput();
+
+    ...
+}
+```
+
+Each entry on a `Dataset` is of type `DatasetItem` and has *getters* for the **input** and **targetOutput** portions.
+
