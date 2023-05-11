@@ -1,10 +1,12 @@
 ## Contents
 
-1. File format
-2. Importing datasets
-3. Displaying and summarizing data
-3. Normalizing data
-3. Splitting train and test data
+1. [File format](#format)
+2. [Importing datasets](#importing)
+3. [Displaying and summarizing data](#displaysummary)
+3. [Normalizing data](#normalizing)
+3. [Splitting train and test data](#split)
+
+<a name="format" />
 
 ## File format
 
@@ -61,6 +63,8 @@ Each sample in the dataset has 7 values. The first 4 (`inputs`) describe the *se
 >
 > :bulb: This should be the preferred technique to use for classification tasks.
 
+<a name="importing" />
+
 ## Importing a dataset
 
 Having a dataset file in the correct format, it can be imported through the `Dataset` constructor, where you specify the dataset *filePath*:
@@ -77,6 +81,8 @@ try {
 ```
 
 :bulb: Alternatively, you can use the `Dataset(String filePath, String delimiter)` constructor to specify a different value *delimiter*.
+
+<a name="displaysummary" />
 
 ## Displaying and summarizing data
 
@@ -142,9 +148,13 @@ Mean:     1.092               	0.124               	240.84              	4.628  
 Total: 2 049 280 observations
 ```
 
+<a name="normalize" />
+
 ## Normalizing data
 
 ...
+
+<a name="split" />
 
 ## Splitting data
 
