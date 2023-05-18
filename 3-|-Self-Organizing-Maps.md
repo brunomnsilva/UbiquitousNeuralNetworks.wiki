@@ -25,7 +25,7 @@ The lattice can take various forms, such as a square lattice, hexagonal lattice,
 
 On the other hand, a hexagonal lattice involves nodes arranged in a hexagonal pattern, resembling a honeycomb structure. The hexagonal lattice offers certain advantages, such as more efficient packing of nodes and better representation of neighborhood relationships compared to a square lattice.
 
-The choice of lattice type depends on the specific application and the nature of the input data. Each lattice configuration has its own properties and can influence the learning dynamics and representation capabilities of the self-organizing map, e.g., while in a rectangular lattice each neuron has 8 neighbors, in a hexagonal lattice it as six.
+The choice of lattice type depends on the specific application and the nature of the input data. Each lattice configuration has its own properties and can influence the learning dynamics and representation capabilities of the self-organizing map, e.g., while in a rectangular lattice each neuron has 8 neighbors, in a hexagonal lattice it has six.
 
 ### Metric distance
 
