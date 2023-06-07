@@ -153,6 +153,16 @@ Total: 2 049 280 observations
 
 ## Normalizing data
 
+> :bulb: Data normalization is a technique used in machine learning to transform input data to have a common scale, usually between 0 and 1 or -1 and 1, in order to improve the performance and efficiency of the machine learning algorithm. It involves adjusting the values of features (or attributes) in the dataset to a common scale, so that they have equal importance during the learning process.
+>
+> There are several methods of data normalization, but one common approach is to rescale the data by subtracting the mean value and dividing by the standard deviation of each feature. This ensures that each feature has a mean of 0 and a standard deviation of 1, which can make it easier for the machine learning algorithm to learn the underlying patterns in the data.
+>
+> Data normalization is important in machine learning for several reasons. First, it can help to prevent the model from being biased towards features with larger values or ranges, which could result in inaccurate predictions. For example, if one feature has values that range from 0 to 100 and another feature has values that range from 0 to 1, the first feature will have a much larger impact on the model's predictions, even if it is not actually more important than the second feature.
+>
+> Second, data normalization can help to improve the convergence of the optimization algorithm during training, which can result in faster training times and better model performance. This is because features with large ranges can cause the optimization algorithm to take longer to converge, as the weight updates are dominated by the larger features.
+>
+> Overall, data normalization is an important preprocessing step in machine learning that can help to improve the accuracy, efficiency, and robustness of the model.
+
 Datasets can be normalized through an existing implementation of the `DatasetNormalization` abstract class. Currently, there are two normalization methods available:
 
 - `MinMaxNormalization` - Provides a *min-max normalization* which is one of the most common methods of feature scaling, where the range of the input feature values is rescaled to fall within a specified range, typically between 0 and 1 or -1 and 1, and;
@@ -179,16 +189,6 @@ Total: 2 049 280 observations
 ```
 
 :warning: Datasets should always be normalized before any machine learning task.
-
-> :bulb: Data normalization is a technique used in machine learning to transform input data to have a common scale, usually between 0 and 1 or -1 and 1, in order to improve the performance and efficiency of the machine learning algorithm. It involves adjusting the values of features (or attributes) in the dataset to a common scale, so that they have equal importance during the learning process.
->
-> There are several methods of data normalization, but one common approach is to rescale the data by subtracting the mean value and dividing by the standard deviation of each feature. This ensures that each feature has a mean of 0 and a standard deviation of 1, which can make it easier for the machine learning algorithm to learn the underlying patterns in the data.
->
-> Data normalization is important in machine learning for several reasons. First, it can help to prevent the model from being biased towards features with larger values or ranges, which could result in inaccurate predictions. For example, if one feature has values that range from 0 to 100 and another feature has values that range from 0 to 1, the first feature will have a much larger impact on the model's predictions, even if it is not actually more important than the second feature.
->
-> Second, data normalization can help to improve the convergence of the optimization algorithm during training, which can result in faster training times and better model performance. This is because features with large ranges can cause the optimization algorithm to take longer to converge, as the weight updates are dominated by the larger features.
->
-> Overall, data normalization is an important preprocessing step in machine learning that can help to improve the accuracy, efficiency, and robustness of the model.
 
 <a name="split" />
 
