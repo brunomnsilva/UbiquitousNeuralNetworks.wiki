@@ -166,7 +166,7 @@ DatasetNormalization scaling = new MinMaxNormalization(dataset);
 scaling.normalize(dataset);
 ```
 
-If we were to check again the *summary* of the dataset, we would now yield:
+If we were to check again the *summary* of the dataset, it would now yield:
 
 ```plaintext
           Global.Active.Po…(in)	Global.Reactive.…(in)	Voltage(in)         	Global.Intensity(in)	Sub.Metering.1(in)  	Sub.Metering.2(in)  	Sub.Metering.3(in)  	
