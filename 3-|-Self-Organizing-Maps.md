@@ -79,8 +79,6 @@ The code depicted below allows us to import and normalize the Wine dataset, crea
 > :bulb: The quantization error measures the quality of the vector quantization process, with 0 (zero) meaning perfect quantization. The topographic error measures the quality of the topological ordering of the obtained model, with 0 (zero) meaning perfect topology preservation of the model in respect to the input space.
 >
 
-The learning rate typically assumes a value between 0 (exclusive) and 1. In this example, during the convergence phase of the algorithm the learning rate will decay from 0.5 to 0.1 and the latter value will hold during the convergence phase. Analogously, the neighborhood radius decay refers to the gradual reduction of the radius around the BMU during training. As training progresses, the radius decreases, causing the SOM to focus on fine-tuning the weights of nearby neurons. In this case, during the convergence phase only adjacent neighbors are affected by the fine-tuning process.
-
 ```java
 // Load a dataset and normalize it
 Dataset dataset = new Dataset("datasets/wine.data");
@@ -112,6 +110,8 @@ learning.train(som, dataset);
 SelfOrganizingMapStatistics statistics = SelfOrganizingMapStatistics.compute(som, dataset);
 System.out.println(statistics);
 ```
+
+The learning rate typically assumes a value between 0 (exclusive) and 1. In this example, during the convergence phase of the algorithm the learning rate will decay from 0.5 to 0.1 and the latter value will hold during the convergence phase. Analogously, the neighborhood radius decay refers to the gradual reduction of the radius around the BMU during training. As training progresses, the radius decreases, causing the SOM to focus on fine-tuning the weights of nearby neurons. In this case, during the convergence phase only adjacent neighbors are affected by the fine-tuning process.
 
 The “classic” SOM algorithm is deemed as an offline algorithm in our framework, since it assumes that data can be revisited, as opposed to the UbiSOM, which is considered a streaming algorithm as we shall see later.
 
