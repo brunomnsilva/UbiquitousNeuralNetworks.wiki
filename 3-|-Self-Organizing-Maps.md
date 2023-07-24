@@ -68,3 +68,89 @@ Cons:
 - Can produce suboptimal results if the dataset contains outliers or if the vectors are not normalized.
 
 In practice, the choice of distance metric depends on the characteristics of the data and the specific problem at hand. It is often recommended to experiment with different distance metrics to determine the most suitable one for a particular application.
+
+## Wine dataset - Usage Example
+
+The currently established way of employing the SOM for knowledge discovery is using large maps. This was popularized in (Ultsch, 1990), where the author called them *emergent self-organizing maps*. From such large maps, one can perform exploratory data analysis, e.g., detect clusters of arbitrary shape and non-linear correlations between features, by using specialized visualizations. These visualizations are only possible due to the topological ordering of the prototypes, input density matching and the fixed-sized lattice of the SOM.
+
+The code depicted below allows us to import and normalize the Wine dataset, create a 20x30 SOM model and perform the learning process during the specified number of epochs. The epoch number and learning parameters were derived experimentally to obtain good evaluation metrics  for the obtained map, namely a quantization error of 0,099 and a topographic error of 0,000. 
+
+>
+> :bulb: The quantization error measures the quality of the vector quantization process, with 0 (zero) meaning perfect quantization. The topographic error measures the quality of the topological ordering of the obtained model, with 0 (zero) meaning perfect topology preservation of the model in respect to the input space.
+>
+
+The learning rate typically assumes a value between 0 (exclusive) and 1. In this example, during the convergence phase of the algorithm the learning rate will decay from 0.5 to 0.1 and the latter value will hold during the convergence phase. Analogously, the neighborhood radius decay refers to the gradual reduction of the radius around the BMU during training. As training progresses, the radius decreases, causing the SOM to focus on fine-tuning the weights of nearby neurons. In this case, during the convergence phase only adjacent neighbors are affected by the fine-tuning process.
+
+```java
+// Load a dataset and normalize it
+Dataset dataset = new Dataset("datasets/wine.data");
+
+DatasetNormalization normalization = new MinMaxNormalization(dataset);
+normalization.normalize(dataset);
+
+// Create basic SOM with random initialization of prototypes
+int width = 20;
+int height = 30;
+SelfOrganizingMap som = new BasicSOM(width, height, dataset.inputDimensionality());
+
+// Instantiate an offline training algorithm and train the SOM
+// The parameters should be tuned for each variant/dataset in order to get the best results
+// The Batch training algorithm does not depend on the alpha (learning rate) parameter.
+double iLearningRate = 0.5;
+double fLearningRate = 0.1;
+double iNeighRadius  = 2 * StrictMath.sqrt( som.getWidth()*som.getWidth() + som.getHeight()*som.getHeight());
+double fNeighRadius  = 1;
+int orderEpochs      = 100;
+int fineTuneEpochs   = 1000;
+
+// Instantiate a training algorithm (classic or batch)
+OfflineLearning learning = new ClassicLearning(iLearningRate, fLearningRate, iNeighRadius, fNeighRadius,
+                                                orderEpochs, fineTuneEpochs);
+learning.train(som, dataset);
+
+// Print statistics for model fitting
+SelfOrganizingMapStatistics statistics = SelfOrganizingMapStatistics.compute(som, dataset);
+System.out.println(statistics);
+```
+
+The “classic” SOM algorithm is deemed as an offline algorithm in our framework, since it assumes that data can be revisited, as opposed to the UbiSOM, which is considered a streaming algorithm as we shall see later.
+
+The SOM visualizations use colors as a visual representation of data values and different color scales can be used . This makes them available not only to experts, but laymen, when analyzing them and can be easily understood if one is familiar with the representation. The basic visualizations that can be derived from a SOM model are the component planes and the unified distance matrix.
+
+### Component Planes: Discerning complex relationships between features
+
+By using component planes, we can visualize the relative component distributions of the input data. Component planes can be thought of as sliced versions of the SOM. Each component plane has the relative distribution of the values of one feature. In this representation, and using a temperature-like color scale, "cooler" colors represent lower values while "warmer" colors represent higher values. By comparing component planes, we can see if two components correlate. If the outlook is similar, the corresponding features correlate, if they seem like the opposite of each other, then the corresponding features are inversely correlated. Anything in between may signal non-linear correlations.
+
+The method below allows us to combine several visualizations into a single window - it should be called after the previous code with `showVisualizations(som, dataset);`:
+
+```java
+private static void showVisualizations(SelfOrganizingMap som, Dataset dataset) {
+    int dimensionality = som.getDimensionality();
+
+    // Create a set of panels for U-Matrix + all component planes + hitmap + classes
+    JPanel[] panels = new JPanel[dimensionality + 1 + 2];
+
+    // Create the U-Matrix
+    panels[0] = SelfOrganizingMapVisualizationFactory.createUMatrix(som);
+
+    // Create the component planes
+    int d;
+    for(d=0; d < dimensionality; ++d) {
+        panels[d+1] = SelfOrganizingMapVisualizationFactory.createComponentPlane(som, d, dataset.inputVariableNames()[d]);
+    }
+
+    HitMapVisualizationPanel hitMapViz = SelfOrganizingMapVisualizationFactory.createHitMap(som, dataset);
+    TargetOutputVisualizationPanel targetOutputViz = SelfOrganizingMapVisualizationFactory.createTargetOutputProjection(som, dataset);
+
+    panels[d+1] = hitMapViz;
+    panels[d+2] = targetOutputViz;
+
+    GenericWindow window = GenericWindowWithSVGExport.gridLayout("U-Matrix and Component Planes", 3, 6, panels);
+    window.exitOnClose();
+    window.setVisible(true);
+}
+```
+
+The image below depicts the obtained component planes, labeled with the corresponding feature names. For example, by comparing the component planes of *flavanoids* and *total phenols*, we observe a strong correlation between these two features, suggesting that wines with high flavanoid contents also tend to have high total phenols. Such insights can be invaluable in understanding the underlying data. The reader may try, at this point, to discern other correlations between the features by inspecting the component planes.
+
+[TODO: Include image]
