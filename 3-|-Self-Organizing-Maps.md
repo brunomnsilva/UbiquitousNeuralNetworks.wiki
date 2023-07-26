@@ -153,4 +153,5 @@ private static void showVisualizations(SelfOrganizingMap som, Dataset dataset) {
 
 The image below depicts the obtained component planes, labeled with the corresponding feature names. For example, by comparing the component planes of *flavanoids* and *total phenols*, we observe a strong correlation between these two features, suggesting that wines with high flavanoid contents also tend to have high total phenols. Such insights can be invaluable in understanding the underlying data. The reader may try, at this point, to discern other correlations between the features by inspecting the component planes.
 
-[TODO: Include image]
+![wine_visualizations](https://github.com/brunomnsilva/UbiquitousNeuralNetworks/assets/16222114/3066a0fc-6c3c-43e1-8296-64dc72001ea3)
+
